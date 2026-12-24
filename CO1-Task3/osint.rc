@@ -1,0 +1,16 @@
+workspaces create sentrycare
+options set NAMESERVER 192.168.56.50
+db insert domains sentrycare.lab~lab
+db insert contacts Test~~Kumar~test.kumar@sentrycare.lab~Doctor~~~lab
+marketplace install recon/domains-hosts/brute_hosts
+marketplace install reporting/html
+modules load recon/domains-hosts/brute_hosts
+options set SOURCE sentrycare.lab
+run
+show hosts
+modules load reporting/html
+options set CREATOR Student
+options set CUSTOMER SentryCare-Lab
+options set FILENAME /home/kali/sentrycare_report.html
+run
+exit
